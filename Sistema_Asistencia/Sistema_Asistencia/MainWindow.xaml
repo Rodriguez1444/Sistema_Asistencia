@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="Sistema_Asistencia.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Sistema_Asistencia"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="Sistema_Asistencia">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+    
+        
+
+    
+
+    <Grid>
+      
+        <Grid.Background>
+            <ImageBrush ImageSource="/Assets/fondo_registro.png" Stretch="UniformToFill"/>
+        </Grid.Background>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="30">
+
+            <StackPanel MaxWidth="500" HorizontalAlignment="Left" Spacing="15">
+
+                <TextBlock Text="Registro de Nuevo Empleado" Style="{StaticResource TitleTextBlockStyle}" Margin="0,0,0,10"/>
+
+                <TextBox x:Name="txtId" 
+                         Header="ID de Empleado" 
+                         Text="Asignado automáticamente" 
+                         IsEnabled="False"/>
+
+                <TextBox x:Name="txtNombre" 
+                         Header="Nombre(s)" 
+                         PlaceholderText="Ej. Juan"/>
+
+                <TextBox x:Name="txtApellidoPaterno" 
+                         Header="Apellido Paterno" 
+                         PlaceholderText="Ej. Pérez"/>
+
+                <TextBox x:Name="txtApellidoMaterno" 
+                         Header="Apellido Materno" 
+                         PlaceholderText="Ej. Rodríguez"/>
+
+                <TimePicker x:Name="tpHorarioEntrada" 
+                            Header="Horario de Entrada" 
+                            ClockIdentifier="24HourClock"/>
+
+                <ComboBox x:Name="cbGenero" 
+                          Header="Género" 
+                          PlaceholderText="Selecciona una opción" 
+                          HorizontalAlignment="Stretch">
+                    <ComboBoxItem Content="Masculino"/>
+                    <ComboBoxItem Content="Femenino"/>
+                </ComboBox>
+
+                
+
+                <Button x:Name="btnGuardar" 
+                        Content="Guardar Empleado" 
+                        Style="{StaticResource AccentButtonStyle}" 
+                        HorizontalAlignment="Stretch"
+                        Click="btnGuardar_Click"/>
+
+                <Button Content="📊 Ver Registros de Asistencia" 
+        Click="btnAbrirReportes_Click" 
+        HorizontalAlignment="Center" 
+        Margin="0,20,0,0"
+        Style="{StaticResource AccentButtonStyle}"/>
+
+            </StackPanel>
+
+        </ScrollViewer>
+
+    </Grid>
+</Window>
